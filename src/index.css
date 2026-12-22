@@ -1,0 +1,1148 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Chakra Petch', 'Cairo', sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Cairo', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --b3d-accent: #06b6d4;
+    --b3d-accent-hover: #22d3ee;
+    --b3d-accent-fg: #020617;
+    --b3d-bg: #05080f;
+    --b3d-panel: #0a0f18;
+    --b3d-panel-alt: #101724;
+  }
+
+  html[lang='ar'] {
+    --font-display: 'Cairo', 'Chakra Petch', sans-serif;
+    --font-sans: 'Cairo', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html[data-theme='crimson_apex'] {
+    --b3d-accent: #f43f5e;
+    --b3d-accent-hover: #fb7185;
+    --b3d-accent-fg: #0f0507;
+    --b3d-bg: #090507;
+    --b3d-panel: #13090c;
+    --b3d-panel-alt: #1c0e13;
+  }
+
+  html[data-theme='royal_gold'] {
+    --b3d-accent: #f59e0b;
+    --b3d-accent-hover: #fbbf24;
+    --b3d-accent-fg: #0b0803;
+    --b3d-bg: #090805;
+    --b3d-panel: #131009;
+    --b3d-panel-alt: #1d180e;
+  }
+
+  html[data-theme='emerald_laser'] {
+    --b3d-accent: #10b981;
+    --b3d-accent-hover: #34d399;
+    --b3d-accent-fg: #02120b;
+    --b3d-bg: #040a07;
+    --b3d-panel: #08140f;
+    --b3d-panel-alt: #0f2019;
+  }
+
+  html[data-theme='studio_light'] {
+    --b3d-accent: #0284c7;
+    --b3d-accent-hover: #0369a1;
+    --b3d-accent-fg: #ffffff;
+    --b3d-bg: #edf1f7;
+    --b3d-panel: #ffffff;
+    --b3d-panel-alt: #f1f5f9;
+  }
+
+  html[data-theme='ableton_live'] {
+    --b3d-accent: #00e5ff;
+    --b3d-accent-hover: #ffab00;
+    --b3d-accent-fg: #111111;
+    --b3d-bg: #8e8e8e;
+    --b3d-panel: #9e9e9e;
+    --b3d-panel-alt: #b2b2b2;
+    --abl-bg-outer: #8e8e8e;
+    --abl-panel-mid: #9e9e9e;
+    --abl-gray-light: #b2b2b2;
+    --abl-gray-card: #bdbdbd;
+    --abl-gray-mid: #9e9e9e;
+    --abl-gray-deep: #8e8e8e;
+    --abl-divider: #3a3a3a;
+    --abl-rack-bg: #262626;
+    --abl-rack-surface: #323232;
+    --abl-rack-elevated: #3d3d3d;
+    --abl-cyan: #00e5ff;
+    --abl-amber: #ffab00;
+    --abl-ink: #111111;
+    --abl-ink-muted: #262626;
+    --abl-ink-dark-bg: #eaeaea;
+    --abl-ink-dark-muted: #bdbdbd;
+    --abl-track-yellow: #f4e04d;
+    --abl-track-cyan: #4dd0e1;
+    --abl-track-purple: #ba68c8;
+    --abl-track-green: #81c784;
+    --abl-track-coral: #ff8a65;
+  }
+
+  /* Theme accent glow bar along TopBar & studio shells (excluded from Timecode hardware console) */
+  html[data-theme='crimson_apex'] header:not(.tc-hardware-header) {
+    background-color: #12080b;
+    border-color: rgba(244, 63, 94, 0.35);
+  }
+  html[data-theme='royal_gold'] header:not(.tc-hardware-header) {
+    background-color: #120f08;
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  html[data-theme='emerald_laser'] header:not(.tc-hardware-header) {
+    background-color: #07120d;
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+  html[data-theme='studio_light'] header:not(.tc-hardware-header) {
+    background-color: #f8fafc;
+    color: #0f172a;
+    border-color: #cbd5e1;
+  }
+  html[data-theme='studio_light'] header:not(.tc-hardware-header) button,
+  html[data-theme='studio_light'] header:not(.tc-hardware-header) input {
+    color: #0f172a;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background-color: var(--b3d-bg);
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #f1f5f9;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html[data-theme='studio_light'] body {
+    color: #0f172a;
+  }
+  html[data-theme='ableton_live'] body {
+    color: #111111;
+    background-color: #8e8e8e;
+  }
+  html[data-theme='ableton_live'] header:not(.tc-hardware-header) {
+    background-color: #9e9e9e;
+    color: #111111;
+    border-color: #3a3a3a;
+  }
+}
+
+/* ============================================================================
+   Ableton Live Color-Palette-Only Overrides (zero layout/sizing/radius changes)
+   Scoped strictly to html[data-theme='ableton_live']
+   ============================================================================ */
+
+/* --- 1. Main Background & Outer Cool Gray Panels (#8E8E8E / #9E9E9E) --- */
+html[data-theme='ableton_live'] .bg-\[\#edf1f7\],
+html[data-theme='ableton_live'] .bg-slate-200,
+html[data-theme='ableton_live'] .bg-slate-200\/80,
+html[data-theme='ableton_live'] .bg-slate-200\/90 {
+  background-color: #8e8e8e;
+}
+
+html[data-theme='ableton_live'] .bg-slate-50,
+html[data-theme='ableton_live'] .bg-slate-50\/90,
+html[data-theme='ableton_live'] .bg-slate-50\/95,
+html[data-theme='ableton_live'] .bg-slate-100,
+html[data-theme='ableton_live'] .bg-slate-100\/90,
+html[data-theme='ableton_live'] .bg-slate-100\/80 {
+  background-color: #9e9e9e;
+}
+
+/* --- 2. Inner Cards, Containers & Inputs (#B2B2B2 / #BDBDBD) --- */
+html[data-theme='ableton_live'] .bg-white,
+html[data-theme='ableton_live'] .bg-white\/95,
+html[data-theme='ableton_live'] .bg-white\/90,
+html[data-theme='ableton_live'] .bg-white\/85,
+html[data-theme='ableton_live'] .bg-white\/80 {
+  background-color: #b2b2b2;
+}
+
+html[data-theme='ableton_live'] .hover\:bg-slate-50:hover,
+html[data-theme='ableton_live'] .hover\:bg-slate-100:hover,
+html[data-theme='ableton_live'] .hover\:bg-white:hover {
+  background-color: #bdbdbd;
+}
+
+/* Light-surface subtle tinted cards */
+html[data-theme='ableton_live'] .bg-slate-50\/50,
+html[data-theme='ableton_live'] .bg-sky-50,
+html[data-theme='ableton_live'] .bg-sky-50\/70,
+html[data-theme='ableton_live'] .bg-sky-50\/80,
+html[data-theme='ableton_live'] .bg-sky-100,
+html[data-theme='ableton_live'] .bg-cyan-50,
+html[data-theme='ableton_live'] .bg-cyan-100,
+html[data-theme='ableton_live'] .bg-emerald-50,
+html[data-theme='ableton_live'] .bg-emerald-100,
+html[data-theme='ableton_live'] .bg-rose-50,
+html[data-theme='ableton_live'] .bg-rose-100,
+html[data-theme='ableton_live'] .bg-amber-50,
+html[data-theme='ableton_live'] .bg-amber-50\/70,
+html[data-theme='ableton_live'] .bg-amber-100,
+html[data-theme='ableton_live'] .bg-orange-50,
+html[data-theme='ableton_live'] .bg-orange-100,
+html[data-theme='ableton_live'] .bg-yellow-50,
+html[data-theme='ableton_live'] .bg-yellow-100,
+html[data-theme='ableton_live'] .bg-violet-50,
+html[data-theme='ableton_live'] .bg-violet-100,
+html[data-theme='ableton_live'] .bg-purple-50,
+html[data-theme='ableton_live'] .bg-indigo-50,
+html[data-theme='ableton_live'] .bg-pink-50,
+html[data-theme='ableton_live'] .bg-fuchsia-50,
+html[data-theme='ableton_live'] .bg-fuchsia-100 {
+  background-color: #b8b8b8;
+}
+
+html[data-theme='ableton_live'] .hover\:bg-sky-50:hover,
+html[data-theme='ableton_live'] .hover\:bg-sky-100:hover,
+html[data-theme='ableton_live'] .hover\:bg-cyan-100:hover,
+html[data-theme='ableton_live'] .hover\:bg-amber-50:hover,
+html[data-theme='ableton_live'] .hover\:bg-amber-100:hover,
+html[data-theme='ableton_live'] .hover\:bg-orange-100:hover,
+html[data-theme='ableton_live'] .hover\:bg-rose-50:hover,
+html[data-theme='ableton_live'] .hover\:bg-rose-100:hover,
+html[data-theme='ableton_live'] .hover\:bg-fuchsia-50:hover,
+html[data-theme='ableton_live'] .hover\:bg-fuchsia-100:hover,
+html[data-theme='ableton_live'] .hover\:bg-violet-50:hover,
+html[data-theme='ableton_live'] .hover\:bg-violet-100:hover {
+  background-color: #c8c8c8;
+}
+
+/* Muted pastel pad borders on light Ableton gray panels */
+html[data-theme='ableton_live'] .border-slate-200\/70,
+html[data-theme='ableton_live'] .border-sky-200,
+html[data-theme='ableton_live'] .border-sky-300,
+html[data-theme='ableton_live'] .border-cyan-200,
+html[data-theme='ableton_live'] .border-cyan-300,
+html[data-theme='ableton_live'] .border-emerald-200,
+html[data-theme='ableton_live'] .border-emerald-300,
+html[data-theme='ableton_live'] .border-amber-200,
+html[data-theme='ableton_live'] .border-amber-300,
+html[data-theme='ableton_live'] .border-orange-200,
+html[data-theme='ableton_live'] .border-orange-300,
+html[data-theme='ableton_live'] .border-rose-200,
+html[data-theme='ableton_live'] .border-rose-300,
+html[data-theme='ableton_live'] .border-fuchsia-200,
+html[data-theme='ableton_live'] .border-fuchsia-300,
+html[data-theme='ableton_live'] .border-violet-200,
+html[data-theme='ableton_live'] .border-purple-200 {
+  border-color: #3a3a3a;
+}
+
+/* --- 3. Dark Panels (Timeline Grid / Bottom Racks / Headers) (#262626 / #323232) --- */
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'],
+html[data-theme='ableton_live'] .bg-\[\#05080f\],
+html[data-theme='ableton_live'] .bg-\[\#050811\],
+html[data-theme='ableton_live'] .bg-\[\#07090d\],
+html[data-theme='ableton_live'] .bg-\[\#07090e\],
+html[data-theme='ableton_live'] .bg-\[\#070b12\],
+html[data-theme='ableton_live'] .bg-\[\#080a0f\]\/90,
+html[data-theme='ableton_live'] .bg-\[\#080c15\],
+html[data-theme='ableton_live'] .bg-\[\#090b10\],
+html[data-theme='ableton_live'] .bg-\[\#090c12\],
+html[data-theme='ableton_live'] .bg-\[\#090f1d\],
+html[data-theme='ableton_live'] .bg-\[\#0a0c11\],
+html[data-theme='ableton_live'] .bg-\[\#0a0c11\]\/80,
+html[data-theme='ableton_live'] .bg-\[\#0a0d14\],
+html[data-theme='ableton_live'] .bg-\[\#0a0f18\],
+html[data-theme='ableton_live'] .bg-\[\#0b0e15\],
+html[data-theme='ableton_live'] .bg-\[\#0b101b\],
+html[data-theme='ableton_live'] .bg-\[\#0c0f16\],
+html[data-theme='ableton_live'] .bg-\[\#0c1018\]\/95,
+html[data-theme='ableton_live'] .bg-\[\#0d1017\],
+html[data-theme='ableton_live'] .bg-\[\#0d1320\],
+html[data-theme='ableton_live'] .bg-\[\#0e1118\],
+html[data-theme='ableton_live'] .bg-\[\#0e121a\],
+html[data-theme='ableton_live'] .bg-\[\#0f1624\],
+html[data-theme='ableton_live'] .bg-slate-950 {
+  background-color: #262626;
+}
+
+/* Alternate timeline lane contrast (#262626 vs #2D2D2D) */
+html[data-theme='ableton_live'] [data-testid^='tc-track-lane-'].bg-\[\#0c0f16\] {
+  background-color: #2b2b2b;
+}
+html[data-theme='ableton_live'] [data-testid^='tc-track-lane-'].bg-\[\#0a0d14\] {
+  background-color: #262626;
+}
+html[data-theme='ableton_live'] [data-testid^='tc-track-lane-']:hover {
+  background-color: #323232;
+}
+
+/* Dark rack headers, sidebars, drawers, inputs & buttons (#323232 / #3B3B3B) */
+html[data-theme='ableton_live'] header.tc-hardware-header,
+html[data-theme='ableton_live'] [data-testid='tc-inspector-drawer'],
+html[data-theme='ableton_live'] .bg-\[\#10141c\],
+html[data-theme='ableton_live'] .bg-\[\#10141d\],
+html[data-theme='ableton_live'] .bg-\[\#10141e\],
+html[data-theme='ableton_live'] .bg-\[\#11151d\],
+html[data-theme='ableton_live'] .bg-\[\#11151e\],
+html[data-theme='ableton_live'] .bg-\[\#111521\],
+html[data-theme='ableton_live'] .bg-\[\#111827\],
+html[data-theme='ableton_live'] .bg-\[\#121620\],
+html[data-theme='ableton_live'] .bg-\[\#141822\],
+html[data-theme='ableton_live'] .bg-\[\#141923\],
+html[data-theme='ableton_live'] .bg-\[\#141925\],
+html[data-theme='ableton_live'] .bg-\[\#141a26\],
+html[data-theme='ableton_live'] .bg-\[\#151a24\],
+html[data-theme='ableton_live'] .bg-\[\#171b24\],
+html[data-theme='ableton_live'] .bg-\[\#171c26\],
+html[data-theme='ableton_live'] .bg-\[\#181d28\],
+html[data-theme='ableton_live'] .bg-\[\#181d2a\],
+html[data-theme='ableton_live'] .bg-\[\#19202d\],
+html[data-theme='ableton_live'] .bg-\[\#1a1f2b\],
+html[data-theme='ableton_live'] .bg-\[\#1a2030\],
+html[data-theme='ableton_live'] .bg-\[\#1b2232\],
+html[data-theme='ableton_live'] .bg-\[\#1c2230\],
+html[data-theme='ableton_live'] .bg-\[\#1c2331\],
+html[data-theme='ableton_live'] .bg-\[\#1d2434\],
+html[data-theme='ableton_live'] .bg-\[\#232a3a\],
+html[data-theme='ableton_live'] .bg-\[\#232b40\],
+html[data-theme='ableton_live'] .bg-\[\#273044\],
+html[data-theme='ableton_live'] .bg-\[\#273046\],
+html[data-theme='ableton_live'] .bg-slate-900,
+html[data-theme='ableton_live'] .bg-slate-800,
+html[data-theme='ableton_live'] .bg-slate-700 {
+  background-color: #323232;
+}
+
+/* Hover states on dark rack surfaces */
+html[data-theme='ableton_live'] .hover\:bg-\[\#111621\]:hover,
+html[data-theme='ableton_live'] .hover\:bg-\[\#101520\]:hover,
+html[data-theme='ableton_live'] .hover\:bg-\[\#141923\]:hover,
+html[data-theme='ableton_live'] .hover\:bg-\[\#181e2c\]:hover,
+html[data-theme='ableton_live'] .hover\:bg-\[\#19202d\]:hover,
+html[data-theme='ableton_live'] .hover\:bg-\[\#19202e\]:hover,
+html[data-theme='ableton_live'] .hover\:bg-\[\#1c2331\]:hover,
+html[data-theme='ableton_live'] .hover\:bg-\[\#232a3a\]:hover {
+  background-color: #3e3e3e;
+}
+
+/* --- 4. Crisp Dark Gray Borders & Dividers (#3A3A3A) --- */
+html[data-theme='ableton_live'] .border-slate-100,
+html[data-theme='ableton_live'] .border-slate-200,
+html[data-theme='ableton_live'] .border-slate-300,
+html[data-theme='ableton_live'] .border-slate-700,
+html[data-theme='ableton_live'] .border-slate-800,
+html[data-theme='ableton_live'] .border-white\/10,
+html[data-theme='ableton_live'] .border-white\/12,
+html[data-theme='ableton_live'] .border-white\/15,
+html[data-theme='ableton_live'] .border-\[\#1c2230\],
+html[data-theme='ableton_live'] .border-\[\#1c2230\]\/80,
+html[data-theme='ableton_live'] .border-\[\#1f2532\],
+html[data-theme='ableton_live'] .border-\[\#202633\],
+html[data-theme='ableton_live'] .border-\[\#222938\]\/75,
+html[data-theme='ableton_live'] .border-\[\#252b38\],
+html[data-theme='ableton_live'] .border-\[\#252c3b\],
+html[data-theme='ableton_live'] .border-\[\#252e40\]\/60,
+html[data-theme='ableton_live'] .border-\[\#262d3d\],
+html[data-theme='ableton_live'] .border-\[\#262e40\],
+html[data-theme='ableton_live'] .border-\[\#283044\],
+html[data-theme='ableton_live'] .border-\[\#293142\],
+html[data-theme='ableton_live'] .border-\[\#2a3142\],
+html[data-theme='ableton_live'] .border-\[\#2a3345\]\/85,
+html[data-theme='ableton_live'] .border-\[\#2a3347\],
+html[data-theme='ableton_live'] .border-\[\#2a3448\],
+html[data-theme='ableton_live'] .border-\[\#2b3348\],
+html[data-theme='ableton_live'] .border-\[\#2d3548\],
+html[data-theme='ableton_live'] .border-\[\#2d374c\],
+html[data-theme='ableton_live'] .border-\[\#2f384c\],
+html[data-theme='ableton_live'] .border-\[\#2f3a52\],
+html[data-theme='ableton_live'] .border-\[\#323c52\],
+html[data-theme='ableton_live'] .border-\[\#334155\],
+html[data-theme='ableton_live'] .border-\[\#344055\]\/85,
+html[data-theme='ableton_live'] .border-\[\#374157\],
+html[data-theme='ableton_live'] .divide-\[\#1c2230\] > :not(:first-child) {
+  border-color: #3a3a3a;
+}
+
+/* Lighter divider visibility inside dark timeline grid / beat ticks */
+html[data-theme='ableton_live'] [data-testid^='tc-track-lane-'] .border-\[\#1c2230\]\/80,
+html[data-theme='ableton_live'] [data-testid^='tc-track-lane-'] .border-\[\#2a3345\]\/85 {
+  border-color: #3a3a3a;
+}
+
+/* --- 5. Text Colors — High Contrast (#111111 on light gray, #EAEAEA on dark gray) --- */
+html[data-theme='ableton_live'] .text-slate-950,
+html[data-theme='ableton_live'] .text-slate-900,
+html[data-theme='ableton_live'] .text-slate-800 {
+  color: #111111;
+}
+
+html[data-theme='ableton_live'] .text-slate-700,
+html[data-theme='ableton_live'] .text-slate-600 {
+  color: #1f1f1f;
+}
+
+/* Ensure crisp dark labels on light gray panels/buttons (e.g. LiveConsoleDeck, TopBar, Builder) */
+html[data-theme='ableton_live'] .bg-slate-50 .text-slate-400,
+html[data-theme='ableton_live'] .bg-slate-50 .text-slate-500,
+html[data-theme='ableton_live'] .bg-slate-100 .text-slate-400,
+html[data-theme='ableton_live'] .bg-slate-100 .text-slate-500,
+html[data-theme='ableton_live'] .bg-slate-200 .text-slate-400,
+html[data-theme='ableton_live'] .bg-slate-200 .text-slate-500,
+html[data-theme='ableton_live'] .bg-white .text-slate-400,
+html[data-theme='ableton_live'] .bg-white .text-slate-500,
+html[data-theme='ableton_live'] .bg-white\/95 .text-slate-400,
+html[data-theme='ableton_live'] .bg-white\/95 .text-slate-500,
+html[data-theme='ableton_live'] .bg-white\/90 .text-slate-400,
+html[data-theme='ableton_live'] .bg-white\/90 .text-slate-500,
+html[data-theme='ableton_live'] .bg-\[\#edf1f7\] .text-slate-400,
+html[data-theme='ableton_live'] .bg-\[\#edf1f7\] .text-slate-500,
+html[data-theme='ableton_live'] .bg-slate-50\/50.text-slate-400,
+html[data-theme='ableton_live'] .text-slate-400 {
+  color: #242424;
+}
+
+/* Crisp off-white text on dark gray racks / timeline / Cue Palette / headers */
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'],
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-white,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-slate-50,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-slate-100,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-slate-200 {
+  color: #eaeaea;
+}
+
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-slate-300 {
+  color: #d0d0d0;
+}
+
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-slate-400,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-slate-500 {
+  color: #b0b0b0;
+}
+
+/* Crisp off-white text inside dark Cue Programmer, DMX Bridge panel, and Promo Showreel */
+html[data-theme='ableton_live'] [aria-label='FOH Cue List & Show Programmer'] .text-slate-100,
+html[data-theme='ableton_live'] [aria-label='FOH Cue List & Show Programmer'] .text-slate-200,
+html[data-theme='ableton_live'] [aria-label='FOH Cue List & Show Programmer'] .text-white,
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] .text-slate-100,
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] .text-slate-200,
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] .text-white,
+html[data-theme='ableton_live'] .bg-black .text-white {
+  color: #eaeaea;
+}
+
+html[data-theme='ableton_live'] [aria-label='FOH Cue List & Show Programmer'] .text-slate-300,
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] .text-slate-300,
+html[data-theme='ableton_live'] .bg-black .text-slate-300 {
+  color: #d4d4d4;
+}
+
+html[data-theme='ableton_live'] [aria-label='FOH Cue List & Show Programmer'] .text-slate-400,
+html[data-theme='ableton_live'] [aria-label='FOH Cue List & Show Programmer'] .text-slate-500,
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] .text-slate-400,
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] .text-slate-500,
+html[data-theme='ableton_live'] .bg-black .text-slate-400 {
+  color: #c2c2c2;
+}
+
+html[data-theme='ableton_live'] .bg-black .text-slate-400:hover {
+  color: #eaeaea;
+}
+
+html[data-theme='ableton_live'] [aria-label='FOH Cue List & Show Programmer'] .text-cyan-200,
+html[data-theme='ableton_live'] [aria-label='FOH Cue List & Show Programmer'] .text-cyan-300,
+html[data-theme='ableton_live'] [aria-label='FOH Cue List & Show Programmer'] .text-cyan-400,
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] .text-cyan-200,
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] .text-cyan-300,
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] .text-cyan-400 {
+  color: #00e5ff;
+}
+
+html[data-theme='ableton_live'] [aria-label='FOH Cue List & Show Programmer'] input:not([type='range']):not([type='checkbox']):not([type='radio']),
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] input:not([type='range']):not([type='checkbox']):not([type='radio']),
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] select {
+  background-color: #323232;
+  color: #eaeaea;
+  border-color: #4a4a4a;
+}
+
+html[data-theme='ableton_live'] [aria-label='FOH Cue List & Show Programmer'] input::placeholder,
+html[data-theme='ableton_live'] [data-testid='dmx-bridge-panel'] input::placeholder {
+  color: #9e9e9e;
+}
+
+/* Readable dark-teal accent links & icons on Ableton light gray Home Dashboard cards */
+html[data-theme='ableton_live'] [role='dialog'] .grid > button [style*='color: rgb(0, 229, 255)'],
+html[data-theme='ableton_live'] [role='dialog'] button[style*='color: rgb(0, 229, 255)'],
+html[data-theme='ableton_live'] [role='dialog'] svg[style*='color: rgb(0, 229, 255)'] {
+  color: #0b4a5a !important;
+}
+
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-slate-950,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-slate-900 {
+  color: #111111;
+}
+
+/* Ableton outer light-gray Cue Palette & Track Header shell inside Timecode Timeline */
+html[data-theme='ableton_live'] [data-testid='tc-cue-palette'],
+html[data-theme='ableton_live'] [data-testid='tc-cue-palette'] > .bg-\[\#0e121a\],
+html[data-theme='ableton_live'] [data-testid='tc-cue-palette'] .bg-\[\#0b0e15\] {
+  background-color: #9e9e9e;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+
+html[data-theme='ableton_live'] [data-testid='tc-cue-palette'] .bg-\[\#121620\] {
+  background-color: #8e8e8e;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+
+html[data-theme='ableton_live'] [data-testid='tc-cue-palette'] .bg-\[\#141923\],
+html[data-theme='ableton_live'] [data-testid='tc-cue-palette'] .bg-\[\#151a24\] {
+  background-color: #b2b2b2;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+
+html[data-theme='ableton_live'] [data-testid='tc-cue-palette'] .hover\:bg-\[\#19202e\]:hover,
+html[data-theme='ableton_live'] [data-testid='tc-cue-palette'] .hover\:bg-\[\#1c2331\]:hover {
+  background-color: #bdbdbd;
+}
+
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid='tc-cue-palette'] .text-white,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid='tc-cue-palette'] .text-slate-100,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid='tc-cue-palette'] .text-slate-200,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid='tc-cue-palette'] .text-slate-300,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid='tc-cue-palette'] .text-slate-400,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid='tc-cue-palette'] .text-slate-500,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid='tc-cue-palette'] .text-cyan-200,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid='tc-cue-palette'] .text-cyan-300,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid='tc-cue-palette'] .text-cyan-400 {
+  color: #111111;
+}
+
+html[data-theme='ableton_live'] [data-testid='tc-cue-palette'] button[aria-pressed='true'] {
+  background-color: #ffab00;
+  border-color: #3a3a3a;
+  color: #111111;
+}
+
+/* Ableton modular Track Headers column (#9E9E9E / #B2B2B2 with #111111 text) */
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'],
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'].text-slate-100,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'].text-slate-500 {
+  background-color: #9e9e9e;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'].text-slate-500 {
+  color: #3a3a3a;
+}
+
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'] .text-white,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'] .text-slate-50,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'] .text-slate-100,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'] .text-slate-200,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'] .text-slate-300,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'] .text-slate-400,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'] .text-slate-500,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'] .text-cyan-300,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] [data-testid^='tc-track-header-'] .text-amber-300 {
+  color: #111111;
+}
+
+html[data-theme='ableton_live'] [data-testid^='tc-track-header-'] button {
+  background-color: #b2b2b2;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+
+html[data-theme='ableton_live'] [data-testid^='tc-track-header-'] button:hover {
+  background-color: #bdbdbd;
+}
+
+/* Active M / S / Z / Lock states inside Track Headers */
+html[data-theme='ableton_live'] [data-testid^='tc-track-header-'] button.bg-rose-600 {
+  background-color: #ff8a65;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+html[data-theme='ableton_live'] [data-testid^='tc-track-header-'] button.bg-amber-400 {
+  background-color: #ffab00;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+html[data-theme='ableton_live'] [data-testid^='tc-track-header-'] button.bg-cyan-500\/20 {
+  background-color: #00e5ff;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+html[data-theme='ableton_live'] [data-testid^='tc-track-header-'] button.bg-amber-500\/20 {
+  background-color: #f4e04d;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+
+/* Ableton Pastel Track Header Accents (#F4E04D, #4DD0E1, #BA68C8, #81C784, #FF8A65) */
+html[data-theme='ableton_live'] [data-testid*='tc-track-header-'][data-testid*='lasers'] {
+  box-shadow: inset 4px 0 0 #4dd0e1 !important;
+}
+html[data-theme='ableton_live'] [data-testid*='tc-track-header-'][data-testid*='lighting'] {
+  box-shadow: inset 4px 0 0 #f4e04d !important;
+}
+html[data-theme='ableton_live'] [data-testid*='tc-track-header-'][data-testid*='fx'] {
+  box-shadow: inset 4px 0 0 #ff8a65 !important;
+}
+html[data-theme='ableton_live'] [data-testid*='tc-track-header-'][data-testid*='crowd'] {
+  box-shadow: inset 4px 0 0 #ba68c8 !important;
+}
+html[data-theme='ableton_live'] [data-testid*='tc-track-header-'][data-testid*='camera'] {
+  box-shadow: inset 4px 0 0 #ba68c8 !important;
+}
+html[data-theme='ableton_live'] [data-testid*='tc-track-header-'][data-testid*='master'],
+html[data-theme='ableton_live'] [data-testid*='tc-track-header-'][data-testid*='led'] {
+  box-shadow: inset 4px 0 0 #81c784 !important;
+}
+
+/* Beat Grid ruler stays deep charcoal (#262626) with readable #EAEAEA labels */
+html[data-theme='ableton_live'] [data-testid='tc-waveform-ruler'] {
+  background-color: #262626;
+  border-color: #3a3a3a;
+  color: #eaeaea;
+}
+
+/* High-contrast active accents across the whole app (#FFAB00 Amber & #00E5FF Cyan) */
+html[data-theme='ableton_live'] .bg-sky-600 {
+  background-color: #00e5ff;
+  color: #111111;
+}
+html[data-theme='ableton_live'] .bg-sky-600 .text-white,
+html[data-theme='ableton_live'] .bg-sky-600.text-white {
+  color: #111111;
+}
+
+html[data-theme='ableton_live'] .bg-cyan-400,
+html[data-theme='ableton_live'] .bg-cyan-500 {
+  background-color: #00e5ff;
+  color: #111111;
+}
+
+html[data-theme='ableton_live'] .bg-amber-400,
+html[data-theme='ableton_live'] .bg-amber-500 {
+  background-color: #ffab00;
+  color: #111111;
+}
+
+html[data-theme='ableton_live'] .bg-emerald-500,
+html[data-theme='ableton_live'] .bg-emerald-600 {
+  background-color: #81c784;
+  color: #111111;
+}
+
+html[data-theme='ableton_live'] .bg-violet-600,
+html[data-theme='ableton_live'] .bg-purple-600 {
+  background-color: #ba68c8;
+  color: #111111;
+}
+
+html[data-theme='ableton_live'] .bg-rose-600 {
+  background-color: #ff8a65;
+  color: #111111;
+}
+
+/* Accent text contrast on light gray surfaces (#111111 / deep amber / deep cyan) */
+html[data-theme='ableton_live'] .text-sky-600,
+html[data-theme='ableton_live'] .text-sky-700,
+html[data-theme='ableton_live'] .text-sky-900,
+html[data-theme='ableton_live'] .text-amber-600,
+html[data-theme='ableton_live'] .text-amber-900,
+html[data-theme='ableton_live'] .text-orange-900,
+html[data-theme='ableton_live'] .text-rose-900,
+html[data-theme='ableton_live'] .text-fuchsia-900 {
+  color: #111111;
+}
+
+/* Accent text contrast inside dark racks / Timecode Timeline (#00E5FF / #FFAB00 / pastels) */
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-cyan-300,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-cyan-400,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-cyan-200 {
+  color: #00e5ff;
+}
+
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-amber-300,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-amber-400 {
+  color: #ffab00;
+}
+
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-emerald-300,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-emerald-400 {
+  color: #81c784;
+}
+
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-violet-300,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-purple-300 {
+  color: #ba68c8;
+}
+
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-rose-300,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] .text-rose-400 {
+  color: #ff8a65;
+}
+
+/* Keep dark-text-on-pastel readable inside Cue Palette buttons and active cyan/amber controls */
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] button.bg-cyan-400,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] button.bg-cyan-500,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] button.bg-amber-400,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] button.bg-amber-500,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] button.bg-emerald-500,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] button.bg-emerald-600,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] button.bg-violet-600,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] button.bg-purple-600,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] button.bg-rose-600 {
+  color: #111111;
+}
+
+/* Inputs & selects match Ableton flat gray (#BDBDBD) on light surfaces, charcoal (#323232) in dark racks */
+html[data-theme='ableton_live'] input:not([type='range']):not([type='checkbox']):not([type='radio']),
+html[data-theme='ableton_live'] select,
+html[data-theme='ableton_live'] textarea {
+  background-color: #bdbdbd;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] input:not([type='range']):not([type='checkbox']):not([type='radio']),
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] select,
+html[data-theme='ableton_live'] [data-testid='timecode-fullscreen-console'] textarea {
+  background-color: #323232;
+  color: #eaeaea;
+  border-color: #3a3a3a;
+}
+
+/* Ableton Live 12 Flat Modular Utility Tokens */
+.abl-panel-light {
+  background-color: #b2b2b2;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+
+.abl-panel-mid {
+  background-color: #9e9e9e;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+
+.abl-panel-deep {
+  background-color: #8e8e8e;
+  color: #111111;
+  border-color: #3a3a3a;
+}
+
+.abl-rack-panel {
+  background-color: #262626;
+  color: #eaeaea;
+  border-color: #3a3a3a;
+}
+
+.abl-rack-module {
+  background-color: #323232;
+  color: #eaeaea;
+  border: 1px solid #3a3a3a;
+}
+
+.abl-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+input[type='range'].abl-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].abl-fader::-webkit-slider-runnable-track {
+  height: 4px;
+  background: #141414;
+  border: 1px solid #3a3a3a;
+  border-radius: 1px;
+}
+
+input[type='range'].abl-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 10px;
+  height: 14px;
+  background: #00e5ff;
+  border: 1px solid #111111;
+  border-radius: 1px;
+  margin-top: -6px;
+}
+
+input[type='range'].abl-fader-amber::-webkit-slider-thumb {
+  background: #ffab00;
+}
+
+input[type='range'].abl-fader::-moz-range-track {
+  height: 4px;
+  background: #141414;
+  border: 1px solid #3a3a3a;
+  border-radius: 1px;
+}
+
+input[type='range'].abl-fader::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  background: #00e5ff;
+  border: 1px solid #111111;
+  border-radius: 1px;
+}
+
+input[type='range'].abl-fader-amber::-moz-range-thumb {
+  background: #ffab00;
+}
+
+.safe-area-header {
+  padding-top: max(6px, env(safe-area-inset-top, 0px));
+  padding-left: max(0.5rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.5rem, env(safe-area-inset-right, 0px));
+}
+
+.safe-area-bottom {
+  padding-bottom: max(0.25rem, env(safe-area-inset-bottom, 0px));
+}
+
+.safe-area-top-right {
+  top: max(8px, env(safe-area-inset-top, 0px));
+  right: max(8px, env(safe-area-inset-right, 0px));
+}
+
+.safe-area-top-left {
+  top: max(8px, env(safe-area-inset-top, 0px));
+  left: max(8px, env(safe-area-inset-left, 0px));
+}
+
+.safe-area-x {
+  padding-left: max(0.375rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.375rem, env(safe-area-inset-right, 0px));
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom console fader / range sliders (touch-friendly) */
+input[type='range'].console-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 28px;
+}
+
+input[type='range'].console-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #1a2130;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+input[type='range'].console-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 24px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  border: 1px solid #0f172a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  margin-top: -10px;
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type='range'].console-slider:hover::-webkit-slider-thumb,
+input[type='range'].console-slider:active::-webkit-slider-thumb {
+  background: #22d3ee;
+  transform: scale(1.06);
+}
+
+input[type='range'].console-slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: #1a2130;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+input[type='range'].console-slider::-moz-range-thumb {
+  width: 18px;
+  height: 24px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  border: 1px solid #0f172a;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Subtle dark scrollbar for sidebars */
+.console-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.console-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.console-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+
+.console-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Smooth horizontal scrollbars hidden cleanly on compact toolbars */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tc-no-callout {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Enhanced touch ergonomics & lightweight compositing for Android / Huawei / mobile coarse pointers */
+@media (pointer: coarse) {
+  input[type='range'].console-slider {
+    height: 36px;
+  }
+  input[type='range'].console-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 30px;
+    margin-top: -12px;
+  }
+  input[type='range'].console-slider::-moz-range-thumb {
+    width: 24px;
+    height: 30px;
+  }
+  .backdrop-blur-md,
+  .backdrop-blur-sm,
+  .backdrop-blur-xl {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* Background music floating button animated sound equalizer bars (compositor-only) */
+@keyframes cdbpro-eq-bar {
+  0%,
+  100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.cdbpro-eq-bar {
+  animation: cdbpro-eq-bar 0.95s ease-in-out infinite;
+  will-change: transform;
+}
+
+.cdbpro-eq-bar-1 {
+  animation-duration: 0.86s;
+  animation-delay: 0s;
+}
+
+.cdbpro-eq-bar-2 {
+  animation-duration: 0.72s;
+  animation-delay: -0.28s;
+}
+
+.cdbpro-eq-bar-3 {
+  animation-duration: 0.98s;
+  animation-delay: -0.52s;
+}
+
+.cdbpro-eq-bar-4 {
+  animation-duration: 0.78s;
+  animation-delay: -0.16s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdbpro-eq-bar {
+    animation: none;
+  }
+  .cdbpro-eq-bar-1 {
+    transform: scaleY(0.45);
+  }
+  .cdbpro-eq-bar-2 {
+    transform: scaleY(0.9);
+  }
+  .cdbpro-eq-bar-3 {
+    transform: scaleY(0.65);
+  }
+  .cdbpro-eq-bar-4 {
+    transform: scaleY(0.8);
+  }
+  .cdbpro-kb-active,
+  .cdbpro-light-sweep,
+  .cdbpro-filmstrip-track,
+  .cdbpro-reel-progress-fill {
+    animation: none !important;
+  }
+  .cdbpro-kb-active {
+    transform: scale(1.03) !important;
+  }
+  .cdbpro-reel-progress-fill {
+    transform: scaleX(1) !important;
+  }
+}
+
+/* Cinematic Landing Showreel — Compositor-Only Ken Burns Camera Motion */
+@keyframes cdbpro-kb-zoom-in {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-1.6%, -1%, 0);
+  }
+}
+
+@keyframes cdbpro-kb-pan-left {
+  0% {
+    transform: scale(1.12) translate3d(2.4%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-2.4%, 0.6%, 0);
+  }
+}
+
+@keyframes cdbpro-kb-zoom-out {
+  0% {
+    transform: scale(1.16) translate3d(1.2%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(-0.8%, -0.6%, 0);
+  }
+}
+
+@keyframes cdbpro-kb-pan-right {
+  0% {
+    transform: scale(1.11) translate3d(-2.5%, 0.8%, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(2.2%, -0.8%, 0);
+  }
+}
+
+.cdbpro-kb-0 {
+  animation: cdbpro-kb-zoom-in 10.5s cubic-bezier(0.22, 0.08, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.cdbpro-kb-1 {
+  animation: cdbpro-kb-pan-left 10.5s cubic-bezier(0.22, 0.08, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.cdbpro-kb-2 {
+  animation: cdbpro-kb-zoom-out 10.5s cubic-bezier(0.22, 0.08, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.cdbpro-kb-3 {
+  animation: cdbpro-kb-pan-right 10.5s cubic-bezier(0.22, 0.08, 0.36, 1) forwards;
+  will-change: transform;
+}
+
+.cdbpro-kb-paused {
+  animation-play-state: paused;
+}
+
+/* Subtle diagonal volumetric light sweep across the hero backdrop */
+@keyframes cdbpro-light-sweep {
+  0% {
+    transform: translate3d(-38%, -12%, 0) rotate(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.22;
+  }
+  70% {
+    opacity: 0.16;
+  }
+  100% {
+    transform: translate3d(118%, 8%, 0) rotate(-18deg);
+    opacity: 0;
+  }
+}
+
+.cdbpro-light-sweep {
+  animation: cdbpro-light-sweep 9.5s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Showreel chapter timeline fill (pure scaleX on compositor) */
+@keyframes cdbpro-reel-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.cdbpro-reel-progress-fill {
+  transform-origin: left center;
+  animation: cdbpro-reel-progress 6.2s linear forwards;
+  will-change: transform;
+}
+
+.cdbpro-reel-progress-paused {
+  animation-play-state: paused;
+}
+
+/* Continuous gliding horizontal promo filmstrip */
+@keyframes cdbpro-filmstrip-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.cdbpro-filmstrip-track {
+  display: flex;
+  width: max-content;
+  animation: cdbpro-filmstrip-marquee 44s linear infinite;
+  will-change: transform;
+}
+
+.cdbpro-filmstrip:hover .cdbpro-filmstrip-track,
+.cdbpro-filmstrip:focus-within .cdbpro-filmstrip-track {
+  animation-play-state: paused;
+}
+

@@ -1,0 +1,54 @@
+{
+  "id": "/",
+  "name": "CDBPRO — Concert Design Builder Pro",
+  "short_name": "CDBPRO",
+  "description": "Concert Design Builder Pro (CDBPRO) — Interactive 3D concert stage lighting, photorealistic touring hardware, Timecode Show Timeline, RGB laser & pyro visualizer.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#05080f",
+  "theme_color": "#05080f",
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "categories": ["entertainment", "music", "graphics", "productivity"],
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/mobile-landing.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "CDBPRO Mobile Welcome & Quick Studio Launch"
+    },
+    {
+      "src": "/screenshots/desktop-stage.png",
+      "sizes": "1600x900",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "CDBPRO 3D Concert Stage, Lasers & Blinders Visualizer"
+    }
+  ]
+}

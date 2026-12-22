@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CDBPRO — حزمة صور الفيديو الإعلاني</title>
+  <meta name="description" content="تحميل 12 لقطة شاشة عالية الدقة من تطبيق CDBPRO جاهزة للمونتاج والفيديو الإعلاني." />
+  <meta name="theme-color" content="#06090f" />
+  <style>
+    :root {
+      --bg: #06090f;
+      --surface: #0c121e;
+      --surface-2: #111a2b;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-hover: rgba(6, 182, 212, 0.48);
+      --cyan: #06b6d4;
+      --cyan-bright: #22d3ee;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: radial-gradient(circle at 18% 0%, rgba(6, 182, 212, 0.12), transparent 45%), var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      font-weight: 900;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--text);
+      direction: ltr;
+    }
+    .brand span { color: var(--cyan-bright); }
+    .sub {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 6px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .btn-primary {
+      background: var(--cyan);
+      color: #031318;
+      border-color: var(--cyan-bright);
+    }
+    .btn-primary:hover {
+      background: var(--cyan-bright);
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-2);
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 24px;
+    }
+    .meta-strip strong { color: var(--text); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.16s ease, transform 0.16s ease;
+    }
+    .card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #04070d;
+      overflow: hidden;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .thumb-wrap.portrait img {
+      object-fit: contain;
+      background: #04070d;
+    }
+    .num {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(6, 9, 15, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--cyan-bright);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .ratio {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(6, 9, 15, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--muted);
+      font-size: 0.74rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      direction: ltr;
+    }
+    .body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .card-actions .btn {
+      flex: 1;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 5, 10, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 88vh;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .lb-close {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <a class="brand" href="/">CDB<span>PRO</span></a>
+        <p class="sub">حزمة لقطات الشاشة الرسمية عالية الدقة — جاهزة لمونتاج الفيديو الإعلاني (CapCut / Reels / YouTube)</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/promo-kit/cdbpro-promo-screenshots.zip" download="cdbpro-promo-screenshots.zip">
+          ⬇ تحميل كل الصور (ملف ZIP واحد)
+        </a>
+        <a class="btn btn-ghost" href="/">العودة للتطبيق</a>
+      </div>
+    </header>
+
+    <div class="meta-strip">
+      <span>عدد اللقطات: <strong>12 صورة PNG</strong></span>
+      <span>الدقة الأفقية: <strong>1600×900 (16:9 HD)</strong></span>
+      <span>لقطة عمودية للهاتف: <strong>430×932 (Reels / TikTok)</strong></span>
+      <span>الموسيقى الإعلانية: <a href="/music.mp3" download="cdbpro-music.mp3" style="color:var(--cyan-bright);text-decoration:underline;">تحميل الأغنية (music.mp3)</a></span>
+    </div>
+
+    <main class="grid" id="gallery"></main>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="معاينة الصورة">
+    <button class="lb-close" id="lbClose" type="button">إغلاق ✕</button>
+    <img id="lbImg" alt="" />
+  </div>
+
+  <script>
+    const items = [
+      {
+        num: '01',
+        file: '01-landing-hero-en.png',
+        ratio: '16:9',
+        title: 'الواجهة الرئيسية الترحيبية (إنجليزي)',
+        desc: 'لقطة الافتتاحية الفخمة مع شاشة العرض السينمائية وزر الدخول المباشر Start Designing.'
+      },
+      {
+        num: '02',
+        file: '02-landing-features.png',
+        ratio: '16:9',
+        title: 'قسم مميزات الاستوديو الاحترافية',
+        desc: 'بطاقات عرض تجهيزات الـ DJ وشاشات الـ LED المنحنية ونظام الإضاءة.'
+      },
+      {
+        num: '03',
+        file: '03-landing-hero-ar.png',
+        ratio: '16:9',
+        title: 'الواجهة الرئيسية الترحيبية (عربي)',
+        desc: 'تصميم عربي متكامل من اليمين إلى اليسار للعرض في الفيديوهات العربية والتونسية.'
+      },
+      {
+        num: '04',
+        file: '04-stage-builder-3d.png',
+        ratio: '16:9',
+        title: 'بناء المسرح ثلاثي الأبعاد — Mainstage',
+        desc: 'مسرح مهرجان كامل بـ 165 عنصر: تراس ألومنيوم، سماعات معلقة، شاشات LED، وجمهور.'
+      },
+      {
+        num: '05',
+        file: '05-stage-presets.png',
+        ratio: '16:9',
+        title: 'مكتبة المسارح الجاهزة بضغطة واحدة',
+        desc: 'قوالب حفلات عالمية جاهزة للتشغيل الفوري أو التعديل في 3D Builder.'
+      },
+      {
+        num: '06',
+        file: '06-fx-rig-setup.png',
+        ratio: '16:9',
+        title: 'شعار ليزر CDBPRO + ضبط الإضاءة FX',
+        desc: 'عرض هولوغرام ليزر CDBPRO فوق الجمهور مع لوحة التحكم بالزوايا والـ DMX.'
+      },
+      {
+        num: '07',
+        file: '07-live-console-desk.png',
+        ratio: '16:9',
+        title: 'وحدة التحكم المباشر FOH Live Console',
+        desc: '16 نمط ليزر، أزرار Heavy Drop و Build-Up، لهب، دخان Cryo، وألعاب نارية.'
+      },
+      {
+        num: '08',
+        file: '08-3d-cyber-apex-lasers.png',
+        ratio: '16:9',
+        title: 'مسرح Cyber Apex المستقبلي 3D',
+        desc: 'روبوتات Mecha Titans، بوابة ضوئية دائرية، وتراس حلقي في جو حفلة ليلي.'
+      },
+      {
+        num: '09',
+        file: '09-3d-360-laser-halo.png',
+        ratio: '16:9',
+        title: 'حلبة 360° Laser Halo (تصوير درون)',
+        desc: 'منظور علوي جوي للثريا الدائرية وأشعة الليزر المتقاطعة حول منصة الـ DJ.'
+      },
+      {
+        num: '10',
+        file: '10-3d-lost-lands-apex.png',
+        ratio: '16:9',
+        title: 'مسرح Lost Lands 2025 العملاق 3D',
+        desc: 'تصميم أسطوري مع شبكة ليزر زرقاء فوق الجمهور وشاشات CDBPRO المضيئة.'
+      },
+      {
+        num: '11',
+        file: '11-timecode-timeline.png',
+        ratio: '16:9',
+        title: 'محرر التايم كود الاحترافي Timecode Pro',
+        desc: 'مزامنة الليزر والإضاءة والنار والجمهور مع الموسيقى على مسارات متعددة (مثل CapCut).'
+      },
+      {
+        num: '12',
+        file: '12-mobile-landing-ar.png',
+        ratio: '9:16',
+        portrait: true,
+        title: 'لقطة هاتف عمودية (Reels / TikTok)',
+        desc: 'الواجهة العربية المتجاوبة على الهاتف، مثالية للستوري وفيديوهات تيك توك.'
+      }
+    ];
+
+    const gallery = document.getElementById('gallery');
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    const lbClose = document.getElementById('lbClose');
+
+    items.forEach((item) => {
+      const url = '/promo-kit/' + item.file;
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const thumb = document.createElement('div');
+      thumb.className = 'thumb-wrap' + (item.portrait ? ' portrait' : '');
+      thumb.addEventListener('click', () => {
+        lbImg.src = url;
+        lbImg.alt = item.title;
+        lb.classList.add('open');
+      });
+
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = item.title;
+      img.loading = 'lazy';
+
+      const num = document.createElement('span');
+      num.className = 'num';
+      num.textContent = item.num;
+
+      const ratio = document.createElement('span');
+      ratio.className = 'ratio';
+      ratio.textContent = item.ratio;
+
+      thumb.append(img, num, ratio);
+
+      const body = document.createElement('div');
+      body.className = 'body';
+
+      const title = document.createElement('h2');
+      title.className = 'title';
+      title.textContent = item.title;
+
+      const desc = document.createElement('p');
+      desc.className = 'desc';
+      desc.textContent = item.desc;
+
+      const actions = document.createElement('div');
+      actions.className = 'card-actions';
+
+      const dl = document.createElement('a');
+      dl.className = 'btn btn-primary';
+      dl.href = url;
+      dl.setAttribute('download', item.file);
+      dl.textContent = '⬇ تحميل PNG';
+
+      const view = document.createElement('button');
+      view.className = 'btn btn-ghost';
+      view.type = 'button';
+      view.textContent = 'معاينة';
+      view.addEventListener('click', () => {
+        lbImg.src = url;
+        lbImg.alt = item.title;
+        lb.classList.add('open');
+      });
+
+      actions.append(dl, view);
+      body.append(title, desc, actions);
+      card.append(thumb, body);
+      gallery.append(card);
+    });
+
+    const closeLb = () => { lb.classList.remove('open'); lbImg.src = ''; };
+    lbClose.addEventListener('click', closeLb);
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+  </script>
+</body>
+</html>
